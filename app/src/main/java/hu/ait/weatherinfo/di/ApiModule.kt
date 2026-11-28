@@ -14,6 +14,8 @@ import retrofit2.Retrofit
 import javax.inject.Singleton
 
 
+private val json = Json { ignoreUnknownKeys = true }
+
 @Module
 @InstallIn(SingletonComponent::class)
 class APIModule {
@@ -27,12 +29,11 @@ class APIModule {
         return Retrofit.Builder()
             .baseUrl(BuildConfig.WEATHER_API_BASE_URL)
             .addConverterFactory(
-                Json{ ignoreUnknownKeys = true }.asConverterFactory(
+                json.asConverterFactory(
                     "application/json".toMediaType()) )
             .client(client)
             .build()
     }
-
 
 
     @Provides

@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.WeatherInfo" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Light (paper) mode: dark status / navigation bar icons so they show on the light background.
+         Dark mode overrides these in values-night/themes.xml. -->
+    <style name="Theme.WeatherInfo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <!-- Splash: ink background; the weather colors rise into the drop.
+         After it, the app switches to Theme.WeatherInfo. -->
+    <style name="Theme.Tintcast.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tintcast_ink</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_animated</item>
+        <item name="windowSplashScreenAnimationDuration">850</item>
+        <item name="postSplashScreenTheme">@style/Theme.WeatherInfo</item>
+    </style>
 </resources>

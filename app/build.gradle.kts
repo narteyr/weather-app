@@ -42,6 +42,10 @@ android {
             "\"${localProps.getProperty("WEATHER_API_BASE_URL")}\""
         )
 
+        // Fills ${GOOGLE_MAPS_API_KEY} in AndroidManifest.xml from local.properties
+        manifestPlaceholders["GOOGLE_MAPS_API_KEY"] =
+            localProps.getProperty("GOOGLE_MAPS_API_KEY", "")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -71,6 +75,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -79,6 +84,9 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // maps
+    implementation(libs.maps.compose)
 
 
     //material icons
@@ -95,6 +103,15 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
+
+    // Weather alerts: background checks (WorkManager + Hilt) and the user's location
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
+    implementation(libs.play.services.location)
+
+    // Home-screen widget (Jetpack Glance)
+    implementation(libs.androidx.glance.appwidget)
 
     // Retrofit
     implementation(libs.retrofit)
