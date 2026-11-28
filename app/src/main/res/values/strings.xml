@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">WeatherInfo</string>
+    <string name="something_went_wrong">Something Went Wrong! %1$s</string>
+    <string name="relative_humidity">Relative humidity</string>
+    <string name="actual">Actual: %1$d°</string>
+    <string name="feels_like">Feels like</string>
+    <string name="humidity">Humidity</string>
+    <string name="max_reported_is_10_km">Max reported is 10 km</string>
+    <string name="visibility">Visibility</string>
+    <string name="pressure">Pressure</string>
+    <string name="cloud_cover">Cloud cover</string>
+    <string name="share_of_sky_covered">Share of sky covered</string>
+    <string name="sea_level">Sea level</string>
+    <string name="hpa">hPa</string>
+    <string name="back">Back</string>
+    <string name="remove_city">Remove city</string>
+</resources>

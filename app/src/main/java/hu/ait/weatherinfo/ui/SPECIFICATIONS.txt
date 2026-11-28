@@ -1,0 +1,21 @@
+
+1. The application has two screens,
+
+the first screen holds the list of cities and when a city is selected its weather details is displayed on a weather details screen.
+ - City names does not need to be saved in database/Room.
+2. The city list screen should have a LazyColumn and should support adding and removing cities.
+
+- Editing city names later is not part of the requirements.
+3. Scaffold base layout is a good choice for the city list screen.
+4. Cities can be added by clicking on a FloatingActionButton that shows a Dialog where the user
+can enter the city name or a Toolbar with an “Add city” menu is also good instead of
+FloatingActionButton.
+5. This weather details screen appears when a city name is clicked (city name can be passed as
+an argument to the weather details screen).
+
+6. Network communication is better to be implemented on the weather details screen and not
+on the city list screen. The details screen displays the weather information with an icon/image
+that refers to the weather.
+
+7.  Icon can be downloaded based on the icon field of the retrieved JSON result (use the Coil
+library, more info in the next Section): https://openweathermap.org/img/w/10d.png
