@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon: the weather colors rise into the drop like liquid filling it -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable"><vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><group><clip-path android:pathData="M54,25C49,33 36.5,48 36.5,65.5A17.5,17.5 0 0,0 71.5,65.5C71.5,48 59,33 54,25Z"/><group android:name="fill"><path android:fillColor="#8FB4E3" android:pathData="M30,25.0H78V44.0H30Z"/><path android:fillColor="#11706F" android:pathData="M30,44.0H78V63.0H30Z"/><path android:fillColor="#2E2C7A" android:pathData="M30,63.0H78V84.0H30Z"/></group></group></vector></aapt:attr>
+    <target android:name="fill">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:valueFrom="58.0" android:valueTo="0"
+                android:duration="850" android:interpolator="@android:interpolator/decelerate_cubic"/>
+        </aapt:attr>
+    </target>
+</animated-vector>
