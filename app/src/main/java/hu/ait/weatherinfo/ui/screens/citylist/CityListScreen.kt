@@ -95,6 +95,7 @@ fun CityListScreen(
         enabled = isSearching
     ) {
         focusManager.clearFocus()
+        cityListViewModel.onSearchClosed()
     }
 
     // First launch: ask once for location, so the first card (and the widget) can be where the user is

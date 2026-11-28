@@ -106,6 +106,14 @@ class CityListViewModel @Inject constructor(
         cityListUiState = CityListUiState.Searching
     }
 
+    /** Back from search: drop what was typed and return to the list. */
+    fun onSearchClosed() {
+        query = ""
+        searchJob?.cancel()
+        searchState = SearchState.Popular
+        cityListUiState = CityListUiState.Init
+    }
+
     fun onQueryChange(newQuery: String) {
         query = newQuery
         searchJob?.cancel()          // a new letter replaces the previous search
@@ -261,8 +269,8 @@ class CityListViewModel @Inject constructor(
             PlaceSuggestion("Accra", null, "GH"),
             PlaceSuggestion("Boston", "Massachusetts", "US"),
             PlaceSuggestion("London", "England", "GB"),
-            PlaceSuggestion("Beijing", "China", "CN"),
-            PlaceSuggestion("New York", "New York State", "USA"),
+            PlaceSuggestion("Beijing", null, "CN"),
+            PlaceSuggestion("New York", "New York", "US"),
             PlaceSuggestion("Rome", "Lazio", "IT"),
         )
         private const val SEARCH_DEBOUNCE_MS = 350L
